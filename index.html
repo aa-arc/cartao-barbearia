@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barber Hub - Executive Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #000000; /* Preto OLED Absoluto */
+            --panel-bg: #090a0f; /* Cinza Titânio Profundo */
+            --steel-silver: #e2e8f0; /* Luz do aço polido */
+            --text-muted: #52525b; /* Cinza fosco escuro */
+            --btn-bg: #121318; /* Botões estilo bloco de metal escuro */
+            --status-open: #00ff66; /* Verde Cirúrgico Vibrante */
+            --card-service-bg: #161822; /* Fundo do Card de Serviço */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--steel-silver);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 24px;
+            overflow-x: hidden;
+            position: relative;
+            background-image: radial-gradient(circle at 50% 15%, rgba(255, 255, 255, 0.04) 0%, transparent 65%);
+        }
+
+        /* CARD PRINCIPAL MESTRE */
+        .barber-card {
+            width: 100%;
+            max-width: 385px;
+            background: var(--panel-bg);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            padding: 52px 24px 32px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.95), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            z-index: 1;
+        }
+
+        /* MARCA D'ÁGUA INDUSTRIAL */
+        .bg-sketches {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.025;
+            z-index: 0;
+        }
+
+        header {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 36px;
+        }
+
+        /* BARBER POLE CILÍNDRICO */
+        .barber-pole-vertical {
+            width: 20px;
+            height: 55px;
+            margin: 0 auto 24px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            position: relative;
+            background: #000000;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+        }
+
+        .barber-pole-vertical::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 2px;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 100%);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .pole-stripes {
+            width: 100%;
+            height: 200%;
+            position: absolute;
+            top: -100%;
+            background: repeating-linear-gradient(
+                -45deg,
+                #cc0000,
+                #cc0000 8px,
+                #ffffff 8px,
+                #ffffff 16px,
+                #000066 16px,
+                #000066 24px,
+                #ffffff 24px,
+                #ffffff 32px
+            );
+            animation: poleMoveDown 2s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes poleMoveDown {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(50%); }
+        }
+
+        header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #ffffff;
+            line-height: 1.3;
+        }
+
+        .tagline {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin-top: 8px;
+            color: var(--steel-silver);
+            opacity: 0.4;
+        }
+
+        /* PAINEL INDUSTRIAL DE HORÁRIO */
+        .status-badge-panel {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hours-info h3 {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--steel-silver);
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+            opacity: 0.6;
+        }
+
+        .hours-info p {
+            font-size: 13px;
+            color: #ffffff;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .indicator-side {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .indicator-text {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .status-dot.open {
+            background-color: var(--status-open);
+            box-shadow: 0 0 12px var(--status-open);
+        }
+        
+        .status-dot.open::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            border-radius: 50%;
+            border: 1px solid var(--status-open);
+            animation: smoothPulse 2s infinite ease-in-out;
+        }
+
+        .status-dot.closed {
+            background-color: #3f3f46;
+        }
+
+        @keyframes smoothPulse {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(3); opacity: 0; }
+        }
+
+        /* HUB DE LINKS */
+        .links-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .barber-link {
+            background: var(--btn-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 22px 20px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--steel-silver);
+            position: relative;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+        }
+
+        .barber-link:hover {
+            background: #171921;
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 16px 32px rgba(0,0,0,0.7);
+        }
+
+        .icon-barber-box {
+            width: 44px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        /* NAVALHA */
+        .razor-svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .razor-handle {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.4);
+            stroke-width: 2;
+        }
+
+        .razor-blade { 
+            fill: none; 
+            stroke: #ffffff; 
+            stroke-width: 2.2; 
+            transform-origin: 14px 14px;
+            animation: razorCutAction 4s infinite cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        @keyframes razorCutAction {
+            0%, 15% { transform: rotate(0deg); }
+            45%, 65% { transform: rotate(-135deg); }
+            75% { transform: rotate(-110deg); }
+            90%, 100% { transform: rotate(0deg); }
+        }
+
+        /* CORES PREMIUM DOS ÍCONES */
+        .icon-barber-box i.fa-whatsapp {
+            font-size: 20px;
+            color: #25d366 !important;
+            filter: drop-shadow(0 0 4px rgba(37, 211, 102, 0.2));
+        }
+
+        .icon-barber-box i.fa-instagram {
+            font-size: 20px;
+            background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 3px rgba(214, 36, 159, 0.2));
+        }
+
+        .icon-barber-box i.fa-location-dot {
+            font-size: 20px;
+            color: #ea4335 !important;
+            filter: drop-shadow(0 0 4px rgba(234, 67, 53, 0.3));
+        }
+
+        .link-info {
+            flex: 1;
+            padding-left: 2px;
+        }
+
+        .link-info h2 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            letter-spacing: 0.5px;
+            color: #ffffff;
+        }
+
+        .link-info p {
+            font-size: 11.5px;
+            color: var(--text-muted);
+        }
+
+        .barber-link i.side-icon {
+            margin-left: auto;
+            font-size: 11px;
+            color: #ffffff;
+            opacity: 0.4;
+            transition: all 0.25s ease;
+        }
+
+        .barber-link:hover i.side-icon {
+            transform: translateX(4px);
+            opacity: 0.9;
+        }
+
+        /* FOLHA DE SERVIÇOS (MODAL FLYOUT) */
+        .services-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .services-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .services-sheet {
+            width: 100%;
+            max-width: 385px;
+            height: 80vh;
+            background: #0d0e14;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transform: translateY(40px);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+        }
+
+        .services-overlay.active .services-sheet {
+            transform: translateY(0);
+        }
+
+        .sheet-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            padding-bottom: 16px;
+        }
+
+        .sheet-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #ffffff;
+        }
+
+        .close-btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .sheet-scroller {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .sheet-scroller::-webkit-scrollbar {
+            width: 4px;
+        }
+        .sheet-scroller::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+
+        .category-block h3 {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .services-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* CARDS DE SERVIÇO DE ALTA DEFINIÇÃO COMPACTOS */
+        .service-item-card {
+            background: var(--card-service-bg);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 14px;
+            padding: 18px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4), inset 0 1px 0px rgba(255, 255, 255, 0.05);
+        }
+
+        .service-details h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .service-price {
+            font-size: 14px;
+            font-weight: 700;
+            color: #ffffff;
+            background: rgba(255,255,255,0.04);
+            padding: 6px 14px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 36px;
+            font-size: 9px;
+            letter-spacing: 0.15em;
+            color: rgba(255, 255, 255, 0.2);
+            text-transform: uppercase;
+        }
+
+        footer a { 
+            color: rgba(255, 255, 255, 0.4); 
+            text-decoration: none; 
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="barber-card">
+        
+        <svg class="bg-sketches" viewBox="0 0 100 100">
+            <path d="M 10,10 L 90,90 M 90,10 L 10,90" stroke="white" stroke-width="0.4" stroke-dasharray="3" />
+            <circle cx="50" cy="50" r="32" stroke="white" stroke-width="0.4" fill="none" />
+            <path d="M 25,50 L 75,50 M 50,25 L 50,75" stroke="white" stroke-width="0.2" />
+        </svg>
+
+        <header>
+            <div class="barber-pole-vertical">
+                <div class="pole-stripes"></div>
+            </div>
+            <h1>Barbearia<br>Nome da Loja</h1>
+            <p class="tagline">Corte, Barba & Navalha</p>
+        </header>
+
+        <div class="status-badge-panel">
+            <div class="hours-info">
+                <h3>Segunda a Sábado</h3>
+                <p>08:00h às 20:00h</p>
+            </div>
+            <div class="indicator-side">
+                <span id="status-label" class="indicator-text">Verificando...</span>
+                <div id="status-indicator-dot" class="status-dot"></div>
+            </div>
+        </div>
+
+        <div class="links-wrap">
+            
+            <div class="barber-link" onclick="openServices()">
+                <div class="icon-barber-box">
+                    <svg class="razor-svg" viewBox="0 0 28 28">
+                        <path class="razor-handle" d="M 14,14 L 26,17 C 26,17 27,20 23,21 L 14,14" />
+                        <path class="razor-blade" d="M 14,14 L 2,11 C 2,11 0,11 0,15 L 14,14" />
+                        <circle cx="14" cy="14" r="0.8" fill="white" />
+                    </svg>
+                </div>
+                <div class="link-info">
+                    <h2>Tabela de Serviços</h2>
+                    <p>Conheça nossos pacotes e cortes na régua</p>
+                </div>
+                <i class="fa-solid fa-chevron-right side-icon"></i>
+            </div>
+
+            <a href="https://wa.me/5574988017089?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20barbearia." target="_blank" class="barber-link">
+                <div class="icon-barber-box">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </div>
+                <div class="link-info">
+                    <h2>Agendamento via WhatsApp</h2>
+                    <p>Marque seu horário direto com o barbeiro</p>
+                </div>
+                <i class="fa-solid fa-chevron-right side-icon"></i>
+            </a>
+
+            <a href="https://www.instagram.com/_arcannjo/" target="_blank" class="barber-link">
+                <div class="icon-barber-box">
+                    <i class="fa-brands fa-instagram"></i>
+                </div>
+                <div class="link-info">
+                    <h2>Siga no Instagram</h2>
+                    <p>Confira nossa galeria de cortes e o dia a dia</p>
+                </div>
+                <i class="fa-solid fa-chevron-right side-icon"></i>
+            </a>
+
+            <a href="https://maps.google.com" target="_blank" class="barber-link">
+                <div class="icon-barber-box">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div class="link-info">
+                    <h2>Como Chegar</h2>
+                    <p>Localização exata da nossa bancada</p>
+                </div>
+                <i class="fa-solid fa-chevron-right side-icon"></i>
+            </a>
+
+        </div>
+
+        <footer>
+            by <a href="#">aa-arc</a>
+        </footer>
+    </div>
+
+
+    <div id="servicesOverlay" class="services-overlay" onclick="closeServicesOutside(event)">
+        <div class="services-sheet">
+            
+            <div class="sheet-header">
+                <h2>Serviços & Preços</h2>
+                <div class="close-btn" onclick="closeServices()">
+                    <i class="fa-solid fa-xmark"></i>
+                </div>
+            </div>
+
+            <div class="sheet-scroller">
+                
+                <div class="category-block">
+                    <h3>Cortes na Régua</h3>
+                    <div class="services-list">
+                        
+                        <div class="service-item-card">
+                            <div class="service-details">
+                                <h4>Corte Degradê</h4>
+                            </div>
+                            <div class="service-price">R$ 35</div>
+                        </div>
+
+                        <div class="service-item-card">
+                            <div class="service-details">
+                                <h4>Corte Americano</h4>
+                            </div>
+                            <div class="service-price">R$ 35</div>
+                        </div>
+
+                        <div class="service-item-card">
+                            <div class="service-details">
+                                <h4>Corte Social</h4>
+                            </div>
+                            <div class="service-price">R$ 30</div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="category-block">
+                    <h3>Barba</h3>
+                    <div class="services-list">
+                        
+                        <div class="service-item-card">
+                            <div class="service-details">
+                                <h4>Barba Alinhada</h4>
+                            </div>
+                            <div class="service-price">R$ 25</div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="category-block">
+                    <h3>Cor & Química</h3>
+                    <div class="services-list">
+                        
+                        <div class="service-item-card">
+                            <div class="service-details">
+                                <h4>Lançar o Nevou / Platinado</h4>
+                            </div>
+                            <div class="service-price">R$ 80</div>
+                        </div>
+
+                        <div class="service-item-card">
+                            <div class="service-details">
+                                <h4>Pigmentação Premium</h4>
+                            </div>
+                            <div class="service-price">R$ 20</div>
+                        </div>
+
+                        <div class="service-item-card">
+                            <div class="service-details">
+                                <h4>Luzes / Mechas</h4>
+                            </div>
+                            <div class="service-price">R$ 50</div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        function openServices() {
+            document.getElementById('servicesOverlay').classList.add('active');
+        }
+
+        function closeServices() {
+            document.getElementById('servicesOverlay').classList.remove('active');
+        }
+
+        function closeServicesOutside(event) {
+            if(event.target.id === 'servicesOverlay') {
+                closeServices();
+            }
+        }
+
+        function updateBarberStatus() {
+            const date = new Date();
+            const currentDay = date.getDay(); 
+            const currentHour = date.getHours();
+            
+            const label = document.getElementById('status-label');
+            const dot = document.getElementById('status-indicator-dot');
+            
+            if (currentDay >= 1 && currentDay <= 6 && currentHour >= 8 && currentHour < 20) {
+                label.innerText = "Aberto Agora";
+                label.style.color = "var(--status-open)";
+                dot.className = "status-dot open";
+            } else {
+                label.innerText = "Fechado";
+                label.style.color = "var(--text-muted)";
+                dot.className = "status-dot closed";
+            }
+        }
+
+        updateBarberStatus();
+        setInterval(updateBarberStatus, 30000);
+    </script>
+
+</body>
+</html>
